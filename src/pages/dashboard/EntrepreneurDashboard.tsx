@@ -167,6 +167,27 @@ export const EntrepreneurDashboard: React.FC = () => {
               ))}
             </CardBody>
           </Card>
+          
+          <Card>
+            <CardHeader>
+              <h2 className="text-lg font-medium text-gray-900">Upcoming Meetings</h2>
+              <Link to="/calendar" className="text-sm font-medium text-primary-600 hover:text-primary-500">
+                View Calendar
+              </Link>
+            </CardHeader>
+            <CardBody>
+              <div className="space-y-3">
+                <div className="p-3 bg-gray-50 rounded-lg border border-gray-100">
+                  <p className="text-sm font-medium text-gray-900">Investor Pitch - TechNova</p>
+                  <p className="text-xs text-gray-500">Today at 2:00 PM</p>
+                </div>
+                <div className="p-3 bg-gray-50 rounded-lg border border-gray-100">
+                  <p className="text-sm font-medium text-gray-900">Quarterly Review</p>
+                  <p className="text-xs text-gray-500">Tomorrow at 10:00 AM</p>
+                </div>
+              </div>
+            </CardBody>
+          </Card>
         </div>
       </div>
     </div>

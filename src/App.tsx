@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 
 // Layouts
 import { DashboardLayout } from './components/layout/DashboardLayout';
+import { PlatformWalkthrough } from './components/walkthrough/PlatformWalkthrough';
 
 // Auth Pages
 import { LoginPage } from './pages/auth/LoginPage';
@@ -26,6 +27,9 @@ import { DocumentsPage } from './pages/documents/DocumentsPage';
 import { SettingsPage } from './pages/settings/SettingsPage';
 import { HelpPage } from './pages/help/HelpPage';
 import { DealsPage } from './pages/deals/DealsPage';
+import { CalendarPage } from './pages/calendar/CalendarPage';
+import { VideoCallPage } from './pages/collaboration/VideoCallPage';
+import { PaymentsPage } from './pages/payments/PaymentsPage';
 
 // Chat Pages
 import { ChatPage } from './pages/chat/ChatPage';
@@ -34,6 +38,7 @@ function App() {
   return (
     <AuthProvider>
       <Router>
+        <PlatformWalkthrough />
         <Routes>
           {/* Authentication Routes */}
           <Route path="/login" element={<LoginPage />} />
@@ -60,6 +65,18 @@ function App() {
             <Route index element={<EntrepreneursPage />} />
           </Route>
           
+          <Route path="/calendar" element={<DashboardLayout />}>
+            <Route index element={<CalendarPage />} />
+          </Route>
+          
+          <Route path="/video-call" element={<DashboardLayout />}>
+            <Route index element={<VideoCallPage />} />
+          </Route>
+          
+          <Route path="/payments" element={<DashboardLayout />}>
+            <Route index element={<PaymentsPage />} />
+          </Route>
+
           <Route path="/messages" element={<DashboardLayout />}>
             <Route index element={<MessagesPage />} />
           </Route>

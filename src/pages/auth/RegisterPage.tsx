@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { User, Mail, Lock, CircleDollarSign, Building2, AlertCircle } from 'lucide-react';
+import zxcvbn from 'zxcvbn';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -17,14 +18,31 @@ export const RegisterPage: React.FC = () => {
   
   const { register } = useAuth();
   const navigate = useNavigate();
+
+  // Calculate password strength
+  const passwordStrength = password ? zxcvbn(password).score : 0; // 0 to 4
+  const getStrengthColor = () => {
+    switch (passwordStrength) {
+      case 0: return 'bg-gray-200';
+      case 1: return 'bg-red-500';
+      case 2: return 'bg-yellow-500';
+      case 3: return 'bg-blue-500';
+      case 4: return 'bg-green-500';
+      default: return 'bg-gray-200';
+    }
+  };
   
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     
-    // Validate passwords match
     if (password !== confirmPassword) {
       setError('Passwords do not match');
+      return;
+    }
+
+    if (passwordStrength < 2) {
+      setError('Please choose a stronger password');
       return;
     }
     
@@ -32,7 +50,6 @@ export const RegisterPage: React.FC = () => {
     
     try {
       await register(name, email, password, role);
-      // Redirect based on user role
       navigate(role === 'entrepreneur' ? '/dashboard/entrepreneur' : '/dashboard/investor');
     } catch (err) {
       setError((err as Error).message);
@@ -122,15 +139,25 @@ export const RegisterPage: React.FC = () => {
               startAdornment={<Mail size={18} />}
             />
             
-            <Input
-              label="Password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              fullWidth
-              startAdornment={<Lock size={18} />}
-            />
+            <div className="space-y-1">
+              <Input
+                label="Password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                fullWidth
+                startAdornment={<Lock size={18} />}
+              />
+              {password.length > 0 && (
+                <div className="flex gap-1 mt-1 h-1.5 w-full bg-gray-200 rounded overflow-hidden">
+                  <div className={`h-full ${passwordStrength >= 1 ? getStrengthColor() : 'bg-transparent'} flex-1 transition-all`}></div>
+                  <div className={`h-full ${passwordStrength >= 2 ? getStrengthColor() : 'bg-transparent'} flex-1 transition-all`}></div>
+                  <div className={`h-full ${passwordStrength >= 3 ? getStrengthColor() : 'bg-transparent'} flex-1 transition-all`}></div>
+                  <div className={`h-full ${passwordStrength >= 4 ? getStrengthColor() : 'bg-transparent'} flex-1 transition-all`}></div>
+                </div>
+              )}
+            </div>
             
             <Input
               label="Confirm password"
